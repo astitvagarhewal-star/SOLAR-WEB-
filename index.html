@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="SOLAR EXPLORER — A futuristic space exploration product with AI voice, missions, and live satellite tracking." />
+  <title>SOLAR EXPLORER — Navigate the Cosmos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="cursor-glow"></div>
+
+  <!-- ═══ HERO ═══ -->
+  <div id="hero-overlay">
+    <div class="hero-vignette"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ NASA-INSPIRED · AI VOICE · MISSIONS</div>
+      <h1 class="hero-title">Explore the<br/>Solar System</h1>
+      <p class="hero-subtitle">A futuristic 3D experience</p>
+      <div class="hero-instructions">
+        <div class="hero-inst"><span class="hi-icon">⟲</span><span class="hi-key">DRAG</span> to orbit</div>
+        <div class="hero-inst"><span class="hi-icon">⊙</span><span class="hi-key">SCROLL</span> to zoom</div>
+        <div class="hero-inst"><span class="hi-icon">◎</span><span class="hi-key">CLICK</span> a planet</div>
+      </div>
+      <button id="start-btn"><span class="sb-text">Start Exploring</span><span class="sb-sweep"></span></button>
+      <p class="hero-footer">AI Voice Guide · Live Satellites · Missions</p>
+    </div>
+  </div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar" class="ui-hidden">
+    <div class="nav-brand"><span class="nav-logo">◉</span><span class="nav-title">SOLAR EXPLORER</span></div>
+    <div class="nav-links">
+      <button class="nav-link" data-action="home">Home</button>
+      <button class="nav-link" data-action="planets">Planets</button>
+      <button class="nav-link" data-action="missions">Missions</button>
+    </div>
+    <div class="nav-controls">
+      <button id="voice-toggle" class="nav-icon-btn active-icon" title="AI Voice">🗣️</button>
+      <button id="sound-toggle" class="nav-icon-btn" title="Sound">🔊</button>
+      <button id="explore-toggle" class="nav-icon-btn" title="Explore Mode">🎥</button>
+    </div>
+  </nav>
+
+  <!-- ═══ AI VOICE INDICATOR ═══ -->
+  <div id="voice-indicator" class="vi-hidden">
+    <div class="vi-bars"><span></span><span></span><span></span><span></span><span></span></div>
+    <span class="vi-text">JARVIS speaking...</span>
+  </div>
+
+  <!-- ═══ PLANET SELECTOR ═══ -->
+  <div id="planet-selector" class="ui-hidden">
+    <h4 class="ps-title">PLANETS</h4>
+    <div id="ps-list"></div>
+  </div>
+
+  <!-- ═══ MISSIONS PANEL ═══ -->
+  <div id="missions-panel" class="missions-hidden">
+    <button id="missions-close">✕</button>
+    <h3 class="missions-title">🎯 MISSIONS</h3>
+    <p class="missions-sub">Complete tasks to unlock achievements</p>
+    <div id="missions-list"></div>
+    <div id="missions-progress">
+      <div class="mp-bar"><div class="mp-fill" id="mp-fill"></div></div>
+      <span class="mp-text" id="mp-text">0 / 0</span>
+    </div>
+  </div>
+
+  <!-- ═══ MISSION COMPLETE TOAST ═══ -->
+  <div id="mission-toast" class="toast-hidden">
+    <span class="toast-icon">🏆</span>
+    <span class="toast-text" id="toast-text">Mission Complete!</span>
+  </div>
+
+  <!-- ═══ PLANET PANEL ═══ -->
+  <div id="planet-panel" class="panel-hidden">
+    <button id="panel-close">✕</button>
+    <div class="panel-color-bar" id="panel-bar"></div>
+    <h2 id="panel-name"></h2>
+    <p id="panel-type" class="panel-tag"></p>
+    <p id="panel-desc"></p>
+    <div class="panel-facts">
+      <div class="fact"><span class="fact-label">Distance</span><span class="fact-val" id="fact-dist"></span></div>
+      <div class="fact"><span class="fact-label">Radius</span><span class="fact-val" id="fact-rad"></span></div>
+      <div class="fact"><span class="fact-label">Mass</span><span class="fact-val" id="fact-mass"></span></div>
+      <div class="fact"><span class="fact-label">Temperature</span><span class="fact-val" id="fact-temp"></span></div>
+      <div class="fact"><span class="fact-label">Day Length</span><span class="fact-val" id="fact-day"></span></div>
+      <div class="fact"><span class="fact-label">Moons</span><span class="fact-val" id="fact-moons"></span></div>
+    </div>
+    <button id="earth-explore-btn" class="panel-btn special-btn" style="display:none">🌍 Enter Earth Close-Up</button>
+    <button id="panel-back" class="panel-btn">← Back to System</button>
+  </div>
+
+  <!-- ═══ HOVER TIP ═══ -->
+  <div id="hover-tip" class="tip-hidden">
+    <span id="tip-name"></span>
+    <span class="tip-hint">click to explore</span>
+  </div>
+
+  <!-- ═══ SATELLITE PANEL ═══ -->
+  <div id="sat-panel" class="sat-panel-hidden">
+    <button id="sat-panel-close">✕</button>
+    <h3 id="sat-name"></h3>
+    <p id="sat-purpose" class="sat-purpose"></p>
+    <div class="sat-facts">
+      <div class="sat-fact"><span class="sat-fl">Orbit</span><span class="sat-fv" id="sat-orbit"></span></div>
+      <div class="sat-fact"><span class="sat-fl">Altitude</span><span class="sat-fv" id="sat-alt"></span></div>
+      <div class="sat-fact"><span class="sat-fl">Operator</span><span class="sat-fv" id="sat-op"></span></div>
+    </div>
+  </div>
+
+  <!-- ═══ EARTH HUD ═══ -->
+  <div id="earth-hud" class="earth-hud-hidden">
+    <div class="earth-hud-card">
+      <div class="ehud-top"><span class="ehud-dot"></span><span class="ehud-label">EARTH CLOSE-UP</span></div>
+      <div class="ehud-stats">
+        <div class="ehud-stat"><span>Satellites</span><span id="sat-count">12</span></div>
+        <div class="ehud-stat"><span>Zoom</span><span id="zoom-level">FAR</span></div>
+      </div>
+      <button id="earth-back-btn" class="panel-btn">← Back to Solar System</button>
+    </div>
+  </div>
+
+  <!-- ═══ WEATHER OVERLAY ═══ -->
+  <div id="weather-panel" class="weather-hidden">
+    <div class="weather-card">
+      <div class="weather-top">
+        <span class="weather-icon" id="weather-icon">☁️</span>
+        <div>
+          <div class="weather-city" id="weather-city">Earth Overview</div>
+          <div class="weather-cond" id="weather-cond">Partly Cloudy</div>
+        </div>
+      </div>
+      <div class="weather-grid">
+        <div class="wg-item"><span class="wg-label">TEMP</span><span class="wg-val" id="w-temp">15°C</span></div>
+        <div class="wg-item"><span class="wg-label">WIND</span><span class="wg-val" id="w-wind">12 km/h</span></div>
+        <div class="wg-item"><span class="wg-label">HUMIDITY</span><span class="wg-val" id="w-humid">62%</span></div>
+        <div class="wg-item"><span class="wg-label">CLOUDS</span><span class="wg-val" id="w-clouds">45%</span></div>
+      </div>
+      <div class="weather-footer">Simulated weather data · Rotate to scan regions</div>
+    </div>
+  </div>
+
+  <!-- ═══ SETTINGS ═══ -->
+  <div id="settings-drawer" class="drawer-hidden">
+    <h4 class="drawer-title">SETTINGS</h4>
+    <div class="setting-row"><label>🔊 Sound</label><div class="toggle-wrap"><input type="checkbox" id="snd-check" checked /><span class="toggle-slider"></span></div></div>
+    <div class="setting-row"><label>🌗 Brightness</label><input type="range" id="bright-range" class="s-range" min="0.3" max="2" step="0.1" value="1.2" /></div>
+    <div class="setting-row"><label>🎥 Orbit Speed</label><input type="range" id="speed-range" class="s-range" min="0" max="5" step="0.1" value="1" /></div>
+  </div>
+
+  <!-- ═══ EXPLORE BADGE ═══ -->
+  <div id="explore-badge" class="badge-hidden"><span class="eb-dot"></span> EXPLORE MODE <span class="eb-hint">ESC to exit</span></div>
+
+  <div id="scene-container"></div>
+
+  <script type="importmap">
+  { "imports": {
+      "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/"
+  }}
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
